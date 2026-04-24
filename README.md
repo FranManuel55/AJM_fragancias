@@ -1,46 +1,58 @@
-# Astro Starter Kit: Basics
+# AJM Fragancias - Landing Page
 
-```sh
-npm create astro@latest -- --template basics
+Landing page para AJM Fragancias, local de perfumes originales en Mendoza, Argentina.
+
+## 🚀 Desarrollo
+
+```bash
+# Iniciar servidor de desarrollo
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+El servidor estará disponible en: **http://localhost:4321/**
 
-## 🚀 Project Structure
+## 📦 Build para producción
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```bash
+npm run build
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Los archivos estarán en la carpeta `dist/`
 
-## 🧞 Commands
+## 🌐 preview
 
-All commands are run from the root of the project, from a terminal:
+```bash
+npm run preview
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Estructura del Proyecto
 
-## 👀 Want to learn more?
+```
+src/
+├── components/
+│   ├── HeaderNavbar.astro
+│   ├── Hero.astro
+│   ├── Catalogo.astro
+│   ├── Resenas.astro
+│   ├── Contacto.astro
+│   ├── FloatingCTA.astro
+│   └── Footer.astro
+├── layouts/
+│   └── Layout.astro
+├── pages/
+│   └── index.astro
+└── styles/
+    └── global.css
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Personalización
+
+- **Logo**: Editar `src/components/HeaderNavbar.astro` línea 12
+- **Imágenes productos**: Editar `src/components/Catalogo.astro`
+- **Email**: Editar `src/components/Contacto.astro`
+
+## Colores
+
+- Principal: #fef9f3 (cream)
+- Secundario: #5a6b61 (sage)
+- Acento: #32352c (forest)

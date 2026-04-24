@@ -1,0 +1,75 @@
+---
+const navLinks = [
+  { label: "Catálogo", href: "#catalogo" },
+  { label: "Reseñas", href: "#reseñas" },
+  { label: "Contacto", href: "#contacto" },
+];
+
+const whatsappNumber = "5492614176773";
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-sage/20">
+  <nav class="max-w-6xl mx-auto px-5 md:px-8 py-3">
+    <div class="flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 border border-sage rounded-full flex items-center justify-center hover:bg-sage hover:text-cream transition-all duration-300">
+          <i class="fas fa-spa text-lg"></i>
+        </div>
+        <span class="hidden sm:block font-playfair text-xl md:text-2xl font-semibold text-forest">
+          AJM<span class="text-sage">Fragancias</span>
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        {navLinks.map((link) => (
+          <a 
+            href={link.href}
+            class="font-cormorant text-base text-forest/80 hover:text-sage transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-sage after:transition-all after:duration-300 hover:after:w-full"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a 
+          href={`https://wa.me/${whatsappNumber}?text=Hola!%20Me%20interesa%20conocer%20más%20sobre%20sus%20perfumes`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp text-sm px-4 py-2"
+        >
+          <i class="fab fa-whatsapp text-base"></i>
+          <span class="hidden sm:inline">Consultar</span>
+        </a>
+
+        <button 
+          id="mobile-menu-btn"
+          class="md:hidden p-2 text-forest"
+          aria-label="Menú"
+        >
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-sage/20">
+      {navLinks.map((link) => (
+        <a 
+          href={link.href}
+          class="block py-2.5 font-cormorant text-base text-forest"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+</script>

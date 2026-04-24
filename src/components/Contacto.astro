@@ -1,0 +1,124 @@
+---
+const whatsappNumber = "5492614176773";
+const email = "consultas@ajmfragancias.com";
+
+const contactInfo = {
+  address: "Av. San Martín 1027, Mendoza",
+  addressDetail: "Galería Piazza, Local 12",
+  phone: "2614176773",
+  whatsapp: "2614176773",
+  email: email,
+  hours: "10:00 a 19:00 hrs",
+  googleMapsLink: "https://www.google.com/maps/place/AJM+Fragancias+y+cosmética/data=!4m2!3m1!1s0x0:0xcd7c784ae1a61258?sa=X&ved=1t:2428&hl=es-419&ictx=111"
+};
+---
+
+<section id="contacto" class="section-padding bg-cream">
+  <div class="container-custom">
+    <div class="text-center mb-14">
+      <span class="inline-block px-5 py-1.5 border border-sage text-sage font-cormorant text-base tracking-widest uppercase mb-5">
+        Contacto
+      </span>
+      <h2 class="font-playfair text-4xl md:text-5xl text-forest mb-5">
+        Visitános en Nuestro Local
+      </h2>
+      <div class="flex items-center justify-center gap-4 mb-6">
+        <div class="w-16 h-px bg-sage"></div>
+        <i class="fas fa-map-marker-alt text-sage text-base"></i>
+        <div class="w-16 h-px bg-sage"></div>
+      </div>
+      <p class="font-cormorant text-lg text-forest/70 max-w-xl mx-auto">
+        Te esperamos en nuestro local para que puedas probar nuestras fragancias y encontrar la perfecta para ti.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+      <div class="space-y-8">
+        <div class="bg-cream-dark rounded-lg p-8 shadow-md">
+          <h3 class="font-playfair text-2xl text-forest mb-6">Información de Contacto</h3>
+          
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 bg-sage/10 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-map-marker-alt text-sage text-base"></i>
+              </div>
+              <div>
+                <p class="font-cormorant text-base font-semibold text-forest">Dirección</p>
+                <p class="font-cormorant text-base text-forest/70">{contactInfo.address}</p>
+                <p class="font-cormorant text-base text-forest/70">{contactInfo.addressDetail}</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 bg-sage/10 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-clock text-sage text-base"></i>
+              </div>
+              <div>
+                <p class="font-cormorant text-base font-semibold text-forest">Horario de Atención</p>
+                <p class="font-cormorant text-base text-forest/70">{contactInfo.hours}</p>
+                <p class="font-cormorant text-sm text-forest/50">Lunes a Sábado</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 bg-sage/10 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-phone text-sage text-base"></i>
+              </div>
+              <div>
+                <p class="font-cormorant text-base font-semibold text-forest">Teléfono</p>
+                <p class="font-cormorant text-base text-forest/70">{contactInfo.phone}</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 bg-sage/10 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-envelope text-sage text-base"></i>
+              </div>
+              <div>
+                <p class="font-cormorant text-base font-semibold text-forest">Email</p>
+                <p class="font-cormorant text-base text-forest/70">{contactInfo.email}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a 
+            href={`https://wa.me/${whatsappNumber}?text=Hola!%20Quiero%20information%20sobre%20sus%20productos`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp flex-1 justify-center text-base px-6 py-3"
+          >
+            <i class="fab fa-whatsapp text-lg"></i>
+            Escribinos por WhatsApp
+          </a>
+          
+          <a 
+            href={contactInfo.googleMapsLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary flex-1 justify-center text-base px-6 py-3 inline-flex items-center gap-2"
+          >
+            <i class="fas fa-directions text-lg"></i>
+            Cómo Llegar
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-lg overflow-hidden shadow-lg h-[400px] lg:h-auto">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3350.586423225523!2d-68.84159019999999!3d-32.88944339999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a2a7c784ae1a61258%3A0x0!2sAJM%20Fragancias%20y%20cosmetica!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar"
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          class="w-full h-full min-h-[400px]"
+          title="Ubicación de AJM Fragancias"
+        >
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>

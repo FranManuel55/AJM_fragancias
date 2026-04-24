@@ -1,0 +1,95 @@
+---
+const reviews = [
+  {
+    id: 1,
+    name: "María González",
+    rating: 5,
+    text: "Excelente atención y productos de alta calidad. El fragrance que compré dura todo el día. Totalmente recomendable.",
+    date: "hace 2 semanas"
+  },
+  {
+    id: 2,
+    name: "Carlos Mendoza",
+    rating: 5,
+    text: "Muy buena variedad de perfumes originales. Me asesoreson excellent para elegir. Volveré a comprar sin dudas.",
+    date: "hace 1 mes"
+  },
+  {
+    id: 3,
+    name: "Laura Fernández",
+    rating: 5,
+    text: "El mejor local de fragancias en Mendoza. Productos auténticos y precios justos. Mi-fragmenta favorita!",
+    date: "hace 3 semanas"
+  }
+];
+
+const stats = [
+  { value: "500+", label: "Clientes Felices" },
+  { value: "4.9", label: "Estrellas Google" },
+  { value: "8+", label: "Años en el Mercado" },
+  { value: "100%", label: "Productos Originales" }
+];
+---
+
+<section id="reseñas" class="section-padding bg-forest text-cream">
+  <div class="container-custom">
+    <div class="text-center mb-14">
+      <span class="inline-block px-5 py-1.5 border border-cream/30 text-cream font-cormorant text-base tracking-widest uppercase mb-5">
+        Testimonios
+      </span>
+      <h2 class="font-playfair text-4xl md:text-5xl text-cream mb-5">
+        Lo Que Dicen Nuestros Clientes
+      </h2>
+      <div class="flex items-center justify-center gap-4 mb-6">
+        <div class="w-16 h-px border-t border-cream/30"></div>
+        <i class="fas fa-star text-cream/70 text-base"></i>
+        <div class="w-16 h-px border-t border-cream/30"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 mb-16">
+      {stats.map((stat) => (
+        <div class="text-center">
+          <div class="font-playfair text-3xl md:text-4xl text-sage mb-2">{stat.value}</div>
+          <div class="font-cormorant text-base md:text-lg text-cream/70">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      {reviews.map((review) => (
+        <div class="bg-cream/10 rounded-lg p-6 backdrop-blur-sm">
+          <div class="flex items-center gap-1.5 mb-4">
+            {[...Array(5)].map((_, i) => (
+              <i class={`fas fa-star text-base ${i < review.rating ? 'text-sage' : 'text-cream/30'}`}></i>
+            ))}
+          </div>
+          <p class="font-cormorant text-lg text-cream/90 mb-5 italic">
+            "{review.text}"
+          </p>
+          <div class="flex items-center justify-between">
+            <div class="font-cormorant text-base font-semibold text-cream">
+              {review.name}
+            </div>
+            <div class="font-cormorant text-sm text-cream/50">
+              {review.date}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <a 
+        href="https://www.google.com/maps/place/AJM+Fragancias+y+cosmética/data=!4m2!3m1!1s0x0:0xcd7c784ae1a61258?sa=X&ved=1t:2428&hl=es-419&ictx=111"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-cream font-cormorant text-base hover:text-sage transition-colors duration-300"
+      >
+        <i class="fab fa-google text-lg"></i>
+        Ver todas las reseñas en Google
+        <i class="fas fa-external-link-alt text-sm"></i>
+      </a>
+    </div>
+  </div>
+</section>

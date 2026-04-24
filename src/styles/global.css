@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fef9f3;
+  --color-sage: #5a6b61;
+  --color-forest: #32352c;
+  --color-sage-light: #7a8b84;
+  --color-cream-dark: #f5efe5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background-color: var(--color-cream);
+    color: var(--color-forest);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+  }
+
+  .font-playfair {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-cormorant {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-sage text-cream font-semibold rounded-lg transition-all duration-300 hover:bg-forest hover:scale-105;
+  }
+
+  .btn-whatsapp {
+    @apply px-5 py-2.5 bg-[#25D366] text-white font-semibold rounded-full flex items-center gap-2 transition-all duration-300 hover:scale-105 hover:shadow-lg;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-6xl mx-auto px-4 md:px-8;
+  }
+
+  .decorative-border {
+    border: 2px solid var(--color-sage);
+    position: relative;
+  }
+
+  .decorative-border::before,
+  .decorative-border::after {
+    content: '✦';
+    position: absolute;
+    color: var(--color-sage);
+    font-size: 1.2rem;
+  }
+
+  .decorative-border::before {
+    top: -0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-cream);
+    padding: 0 0.5rem;
+  }
+
+  .laurel-decoration {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'%3E%3Cpath fill='%235a6b61' d='M10,15 Q20,5 30,10 Q40,15 50,10 Q60,5 70,10 Q80,15 90,10'/%3E%3Cpath fill='%235a6b61' d='M10,20 Q20,10 30,15 Q40,20 50,15 Q60,10 70,15 Q80,20 90,15'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 150px 30px;
+  }
+}

@@ -1,0 +1,111 @@
+---
+const whatsappNumber = "5492614176773";
+const instagramUrl = "https://www.instagram.com/ajm.fragancias.mdz";
+
+const footerContent = {
+  companyName: "AJM Fragancias",
+  tagline: "Perfumes Originales en Mendoza",
+  description: "Desde 2015 bringing you the finest fragrances. Productos originales con garantía de autenticidad.",
+  quickLinks: [
+    { label: "Catálogo", href: "#catalogo" },
+    { label: "Reseñas", href: "#reseñas" },
+    { label: "Contacto", href: "#contacto" },
+  ],
+  social: [
+    { 
+      label: "Instagram", 
+      href: instagramUrl,
+      icon: "fa-instagram" 
+    },
+    { 
+      label: "WhatsApp", 
+      href: `https://wa.me/${whatsappNumber}`,
+      icon: "fa-whatsapp"
+    },
+    { 
+      label: "Google", 
+      href: "https://www.google.com/maps/place/AJM+Fragancias+y+cosmética/data=!4m2!3m1!1s0x0:0xcd7c784ae1a61258?sa=X&ved=1t:2428&hl=es-419&ictx=111",
+      icon: "fa-google"
+    },
+  ],
+  copyright: `© ${new Date().getFullYear()} AJM Fragancias. Todos los derechos reservados.`,
+};
+---
+
+<footer class="bg-forest text-cream pt-14 pb-8">
+  <div class="container-custom">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-12">
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 border border-cream/30 rounded-full flex items-center justify-center">
+            <i class="fas fa-spa text-lg text-cream"></i>
+          </div>
+          <span class="font-playfair text-xl font-semibold">
+            {footerContent.companyName}
+          </span>
+        </div>
+        <p class="font-cormorant text-base text-cream/70 mb-5">
+          {footerContent.description}
+        </p>
+        <div class="flex gap-3">
+          {footerContent.social.map((social) => (
+            <a 
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-9 h-9 bg-cream/10 rounded-full flex items-center justify-center hover:bg-sage transition-colors duration-300"
+              aria-label={social.label}
+            >
+              <i class={`fab ${social.icon} text-base`}></i>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-playfair text-lg mb-4">Navegación</h4>
+        <ul class="space-y-3">
+          {footerContent.quickLinks.map((link) => (
+            <li>
+              <a 
+                href={link.href}
+                class="font-cormorant text-base text-cream/70 hover:text-sage transition-colors duration-300"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-playfair text-lg mb-4">Horario</h4>
+        <ul class="space-y-2 font-cormorant text-base text-cream/70">
+          <li>Lunes a Viernes: 10:00 - 19:00</li>
+          <li>Sábado: 10:00 - 14:00</li>
+          <li>Domingo: Cerrado</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-playfair text-lg mb-4">Ubicación</h4>
+        <address class="not-italic font-cormorant text-base text-cream/70 space-y-2">
+          <p>Av. San Martín 1027</p>
+          <p>Galería Piazza, Local 12</p>
+          <p>Mendoza, Argentina</p>
+        </address>
+      </div>
+    </div>
+
+    <div class="pt-8 border-t border-cream/20">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="font-cormorant text-sm text-cream/50">
+          {footerContent.copyright}
+        </p>
+        <div class="flex items-center gap-6">
+          <p class="font-cormorant text-sm text-cream/50">Diseñado con <i class="fas fa-heart text-sage"></i> en Mendoza</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
